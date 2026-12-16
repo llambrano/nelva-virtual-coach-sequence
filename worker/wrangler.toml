@@ -1,6 +1,8 @@
 name = "nelva-video-gate"
 main = "worker.js"
 compatibility_date = "2025-01-01"
+workers_dev = true
+preview_urls = false
 
 [vars]
 ACCOUNT_ID = "f0a98c0795665cab5b98f33463a3597c"

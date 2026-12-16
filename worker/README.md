@@ -18,13 +18,13 @@ The landing page (`docs/videos/`) sits on GitHub Pages. This Worker is the lock:
 ## Codes (one per prospect)
 ```
 # create or change
-npx wrangler kv key put --binding=CODES "code:ADAM-7K2Q" '{"label":"Sample Practice","expires":"2027-03-31"}'
+npx wrangler kv key put --remote --binding=CODES "code:ADAM-7K2Q" '{"label":"Sample Practice","expires":"2027-03-31"}'
 # revoke (keeps a record)
-npx wrangler kv key put --binding=CODES "code:ADAM-7K2Q" '{"label":"Sample Practice","revoked":true}'
+npx wrangler kv key put --remote --binding=CODES "code:ADAM-7K2Q" '{"label":"Sample Practice","revoked":true}'
 # delete
-npx wrangler kv key delete --binding=CODES "code:ADAM-7K2Q"
+npx wrangler kv key delete --remote --binding=CODES "code:ADAM-7K2Q"
 # list
-npx wrangler kv key list --binding=CODES --prefix=code:
+npx wrangler kv key list --remote --binding=CODES --prefix=code:
 ```
 Codes are not case sensitive. Pick random ones (`ADAM-7K2Q` style), not guessable words.
 
