@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelva Virtual Coach: Post-Op Sequence</title>
+<meta name="claude:search" content="A tabbed walkthrough of the Nelva Virtual Coach post-op email sequence for oral surgery practices. Pick a day (0, 3, 7, 10, 14) to see the email as a patient receives it, with its subject, attachments, video thumbnails linked to the videos, and the PDF recovery guide. Clean teal and coral look, with generic logo and phone placeholders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123F43;--teal:#2AB7B3;--teal-d:#1B8E8A;--coral:#F47C6B;--mint:#E8F3F2;--line:#D5E5E3;--text:#1F2937;--muted:#5F7371}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--mint);color:var(--text);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--teal-d)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--ink);color:#fff;border-top:6px solid var(--teal)}
+.top-in{max-width:1120px;margin:0 auto;padding:26px 24px 0}
+.kick{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:#8FE3DF}
+.kick::before{content:"";width:22px;height:3px;background:var(--coral);border-radius:2px}
+h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:10px 0 22px;letter-spacing:-.4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;appearance:none;border:0;cursor:pointer;font:600 15px Inter,sans-serif;color:#BFE3E1;background:transparent;padding:12px 22px;border-radius:12px 12px 0 0;white-space:nowrap}
+.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tab[aria-selected="true"]{background:var(--mint);color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+</style>
+<header class="top"><div class="top-in">
+  <div class="kick">Nelva Virtual Coach</div>
+  <h1>Post-op sequence</h1>
+  <div class="tabs" role="tablist" aria-label="Post-op day" id="tabs"></div>
+</div></header>
+
+<style>
+main{max-width:1120px;margin:0 auto;padding:28px 24px 64px}
+.panel{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:36px;align-items:start}
+.panel[hidden]{display:none}
+.mail{background:#fff;border-radius:20px;padding:14px;box-shadow:0 1px 2px rgba(18,63,67,.08),0 12px 32px rgba(18,63,67,.08)}
+.mail a{display:block;cursor:pointer}
+.mail img{display:block;width:100%;height:auto;border-radius:12px}
+.cap{font-size:12px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.side{display:flex;flex-direction:column;gap:22px;position:sticky;top:16px}
+.card{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 1px 2px rgba(18,63,67,.06)}
+.meta{margin:0}
+.meta dt{font-size:12px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.meta dd{margin:0 0 16px;font-size:17px;font-weight:600;color:var(--ink)}
+.meta dd:last-child{margin-bottom:0}
+.meta dd.plain{font-weight:500}
+h2{font-family:Poppins,Inter,sans-serif;font-size:20px;line-height:1.25;margin:0 0 16px;color:var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.vid{display:block;text-decoration:none;color:inherit;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#fff;transition:box-shadow .15s,transform .15s}
+.vid:hover{box-shadow:0 8px 22px rgba(18,63,67,.14);transform:translateY(-2px)}
+.vid:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vid span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-weight:600;font-size:14px;color:var(--ink)}
+.vid b{font-weight:600;color:var(--teal-d);font-size:13px;white-space:nowrap}
+.pdfbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;margin:0 0 16px}
+.pdfbtn:hover{background:#0c2d30}
+.pdfbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pages a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.pages a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pages img{display:block;width:100%;height:auto}
+@media (max-width:900px){.panel{grid-template-columns:minmax(0,1fr);gap:24px}.side{position:static;order:-1}.mail{max-width:560px;margin:0 auto}}
+@media (max-width:520px){main{padding:20px 14px 48px}.top-in{padding:22px 14px 0}.pages{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+<main id="panels"></main>
+
+<script>
+/* ---------------------------------------------------------------
+   Content for the five days. To update the site on GitHub:
+   - replace a PDF: overwrite the file in /pdfs (same name) or change `file` below
+   - replace an email preview or video thumbnail: overwrite the image in /assets
+   - PDF_BASE is where the PDFs live relative to this page
+---------------------------------------------------------------- */
+const PDF_BASE = "pdfs/";
+const VIDEO_HUB = "videos/"; // code-protected video page, relative to this site
+const VIDEOS = {
+  care:   {title:"Care of Mouth",        img:"assets/thumbs/care-of-mouth.jpg"},
+  dental: {title:"Dental Implants",      img:"assets/thumbs/dental-implants.jpg"},
+  jaw:    {title:"Jaw Surgery",          img:"assets/thumbs/jaw-surgery.jpg"},
+  sinus:  {title:"Sinus Precautions",    img:"assets/thumbs/sinus-precautions.jpg"},
+  irrig:  {title:"Irrigation Instruction", img:"assets/thumbs/irrigation.jpg"}
+};
+const GUIDE = {
+  title:"Day 0 Recovery Guide",
+  file:"Day0_Recovery_Guide_Nelva_DRAFT.pdf",
+  pages:["assets/guide/p1.png","assets/guide/p2.png","assets/guide/p3.png"]
+};
+const DAYS = [
+  {id:"day-0",  tab:"Day 0",  email:"assets/emails/day0.png",  subject:"Nelva: Tips for Day of Surgery",       attach:[GUIDE.file], videos:["care","dental","jaw","sinus"], docs:[GUIDE]},
+  {id:"day-3",  tab:"Day 3",  email:"assets/emails/day3.png",  subject:"Nelva: Tips for Day 3 Post Surgery",   attach:[], videos:["care"], docs:[]},
+  {id:"day-7",  tab:"Day 7",  email:"assets/emails/day7.png",  subject:"Nelva: Tips for 1 Week Post Surgery",  attach:[], videos:["irrig"], docs:[]},
+  {id:"day-10", tab:"Day 10", email:"assets/emails/day10.png", subject:"Nelva: We need your help!",            attach:[], videos:[], docs:[], link:{url:"https://claude.ai/artifact/P7fFPUKMTxozXhy4kEhPPN", label:"Open the review page mockups"}},
+  {id:"day-14", tab:"Day 14", email:"assets/emails/day14.png", subject:"Nelva: We bet you didn't know",        attach:[], videos:[], docs:[], link:{url:"https://claude.ai/artifact/RY3mAAdRSUacpek6DR7uNa", label:"Open the financing page mockup"}}
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tabsEl = document.getElementById("tabs"), panelsEl = document.getElementById("panels");
+
+DAYS.forEach((d, i) => {
+  const tab = document.createElement("button");
+  tab.className = "tab"; tab.type = "button"; tab.id = "t-" + d.id; tab.textContent = d.tab;
+  tab.setAttribute("role", "tab"); tab.setAttribute("aria-controls", "p-" + d.id);
+  tab.addEventListener("click", () => show(d.id, true));
+  tabsEl.appendChild(tab);
+
+  const vids = d.videos.map(k => { const v = VIDEOS[k];
+    return `<a class="vid" href="${esc(VIDEO_HUB + '#' + k)}" target="_blank" rel="noopener"><img src="${esc(v.img)}" alt="${esc(v.title)} video thumbnail" loading="lazy" width="960" height="540"><span>${esc(v.title)}<b>Watch &rarr;</b></span></a>`; }).join("");
+  const docs = d.docs.map(g => `
+      <a class="pdfbtn" href="${esc(PDF_BASE + g.file)}" target="_blank" rel="noopener">Open PDF: ${esc(g.title)}</a>
+      <div class="pages">${g.pages.map((p, n) => `<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="${esc(g.title)}, page ${n + 1}" loading="lazy"></a>`).join("")}</div>`).join("");
+  const attach = d.attach.length ? d.attach.map(esc).join(", ") : "None";
+
+  const sec = document.createElement("section");
+  sec.className = "panel"; sec.id = "p-" + d.id; sec.hidden = true;
+  sec.setAttribute("role", "tabpanel"); sec.setAttribute("aria-labelledby", "t-" + d.id);
+  sec.innerHTML = `
+    <div><p class="cap">Email preview</p><div class="mail">${d.link ? `<a href="${esc(d.link.url)}" target="_blank" rel="noopener" title="${esc(d.link.label)}">` : ""}<img src="${esc(d.email)}" alt="${esc(d.tab)} email: ${esc(d.subject)}${d.link ? ". Opens the review page mockups" : ""}" ${i ? 'loading="lazy"' : ""}>${d.link ? "</a>" : ""}</div></div>
+    <div class="side">
+      <div class="card"><dl class="meta">
+        <dt>Subject</dt><dd>${esc(d.subject)}</dd>
+        <dt>Attachments</dt><dd class="plain">${attach}</dd>
+      </dl></div>
+      ${d.link ? `<div class="card"><h2>Review page</h2><a class="pdfbtn" href="${esc(d.link.url)}" target="_blank" rel="noopener">${esc(d.link.label)}</a></div>` : ""}
+      ${vids ? `<div class="card"><h2>Videos in this email</h2><div class="vids">${vids}</div></div>` : ""}
+      ${docs ? `<div class="card"><h2>Documents</h2>${docs}</div>` : ""}
+    </div>`;
+  panelsEl.appendChild(sec);
+});
+
+function show(id, push) {
+  if (!DAYS.some(d => d.id === id)) id = DAYS[0].id;
+  DAYS.forEach(d => {
+    const on = d.id === id;
+    document.getElementById("p-" + d.id).hidden = !on;
+    const t = document.getElementById("t-" + d.id);
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    if (on) t.scrollIntoView({block: "nearest", inline: "nearest"});
+  });
+  if (push) { try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; } }
+}
+tabsEl.addEventListener("keydown", e => {
+  const ids = DAYS.map(d => d.id), cur = ids.findIndex(id => document.getElementById("t-" + id).getAttribute("aria-selected") === "true");
+  let n = null;
+  if (e.key === "ArrowRight") n = (cur + 1) % ids.length;
+  if (e.key === "ArrowLeft") n = (cur - 1 + ids.length) % ids.length;
+  if (e.key === "Home") n = 0;
+  if (e.key === "End") n = ids.length - 1;
+  if (n !== null) { e.preventDefault(); show(ids[n], true); document.getElementById("t-" + ids[n]).focus(); }
+});
+window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+show(location.hash.slice(1), false);
+</script>
+</body>
+</html>

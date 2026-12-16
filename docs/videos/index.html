@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nelva Post-Op Videos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123F43;--teal:#2AB7B3;--teal-d:#1B8E8A;--coral:#F47C6B;--mint:#E8F3F2;--line:#D5E5E3;--muted:#5F7371}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--mint);color:#1F2937;font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+button,input{font:inherit}
+.bar{background:var(--ink);border-top:6px solid var(--teal);color:#fff}
+.bar-in{max-width:1100px;margin:0 auto;padding:22px 24px 26px}
+.kick{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:#8FE3DF}
+.kick::before{content:"";width:22px;height:3px;background:var(--coral);border-radius:2px}
+h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,34px);line-height:1.15;margin:8px 0 0}
+main{max-width:1100px;margin:0 auto;padding:32px 24px 72px}
+[hidden]{display:none!important}
+
+.gate{max-width:440px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px;box-shadow:0 12px 36px rgba(18,63,67,.12)}
+.gate h2{font-family:Poppins,Inter,sans-serif;font-size:22px;margin:0 0 6px;color:var(--ink)}
+.gate p{margin:0 0 20px;color:var(--muted);font-size:15px}
+.gate label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--ink)}
+.gate input{width:100%;padding:13px 14px;border:1.5px solid #B9CFCC;border-radius:10px;font-size:17px;letter-spacing:1.5px;text-transform:uppercase}
+.gate input:focus{outline:3px solid rgba(42,183,179,.35);border-color:var(--teal-d)}
+.btn{display:block;width:100%;margin-top:16px;appearance:none;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:14px;border-radius:999px;cursor:pointer}
+.btn:hover{background:#0c2d30}
+.btn:disabled{background:#8FA9A7;cursor:wait}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.err{min-height:22px;margin:12px 0 0;color:#B3261E;font-size:14px;font-weight:600}
+
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin:0 0 20px}
+.top p{margin:0;color:var(--muted);font-size:14px}
+.link{appearance:none;background:none;border:0;color:var(--teal-d);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 4px rgba(18,63,67,.06)}
+.card.sel{outline:3px solid var(--teal);outline-offset:2px}
+.media{position:relative;aspect-ratio:16/9;background:#0b2326}
+.media img,.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.play{position:absolute;inset:0;width:100%;height:100%;appearance:none;border:0;padding:0;background:none;cursor:pointer}
+.play span{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 16px rgba(0,0,0,.3);transition:transform .15s}
+.play span::after{content:"";position:absolute;left:25px;top:19px;border-left:20px solid var(--ink);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.play:hover span{transform:scale(1.08)}
+.play:focus-visible{outline:4px solid var(--teal);outline-offset:-4px}
+.info{padding:14px 18px 16px}
+.info h3{font-family:Poppins,Inter,sans-serif;font-size:17px;margin:0 0 2px;color:var(--ink)}
+.info p{margin:0;font-size:13px;color:var(--muted)}
+.foot{margin-top:28px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="kick">Nelva Virtual Coach</div>
+  <h1>Post-op patient videos</h1>
+</div></header>
+
+<main>
+  <section class="gate" id="gate" aria-labelledby="gt">
+    <h2 id="gt">Enter your access code</h2>
+    <p>These videos are shared with Nelva's prospective practices. Use the code we sent you.</p>
+    <form id="form" autocomplete="off">
+      <label for="code">Access code</label>
+      <input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="64" required>
+      <button class="btn" id="go" type="submit">Watch videos</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="lib" hidden>
+    <div class="top"><p id="who"></p><button class="link" id="out" type="button">Lock again</button></div>
+    <div class="grid" id="grid"></div>
+    <p class="foot">Videos play for about an hour after you enter the code. Re-enter it if playback stops.</p>
+  </section>
+</main>
+
+<script>
+/* ---- Config ---- */
+const WORKER_URL = "https://nelva-video-gate.YOUR-SUBDOMAIN.workers.dev"; // from the Worker deploy
+const CF_HOST = "https://customer-f444fklkmavim2ky.cloudflarestream.com";
+const VIDEOS = [
+  {key:"care",   title:"Care of Mouth",          used:"Day 0 and Day 3 emails", thumb:"../assets/thumbs/care-of-mouth.jpg"},
+  {key:"dental", title:"Dental Implants",        used:"Day 0 email",            thumb:"../assets/thumbs/dental-implants.jpg"},
+  {key:"jaw",    title:"Jaw Surgery",            used:"Day 0 email",            thumb:"../assets/thumbs/jaw-surgery.jpg"},
+  {key:"sinus",  title:"Sinus Precautions",      used:"Day 0 email",            thumb:"../assets/thumbs/sinus-precautions.jpg"},
+  {key:"irrig",  title:"Irrigation Instruction", used:"Day 7 email",            thumb:"../assets/thumbs/irrigation.jpg"}
+];
+/* ---- End config ---- */
+
+const $ = id => document.getElementById(id);
+const SK = "nelva-gate";
+let session = null; // {code, tokens, expiresAt, label}
+let timer = null;
+
+function save(){ try{ sessionStorage.setItem(SK, JSON.stringify({code:session.code})); }catch(e){} }
+function forget(){ try{ sessionStorage.removeItem(SK); }catch(e){} }
+
+async function unlock(code){
+  const r = await fetch(WORKER_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code})});
+  let d = {}; try{ d = await r.json(); }catch(e){}
+  if(!r.ok) { const e = new Error(d.error || "server"); e.kind = d.error || "server"; throw e; }
+  return d;
+}
+
+function show(d, code){
+  session = {code, tokens:d.tokens, expiresAt:d.expiresAt, label:d.label};
+  save();
+  $("gate").hidden = true; $("lib").hidden = false;
+  $("who").textContent = d.label ? "Shared with " + d.label : "Access granted";
+  render();
+  clearTimeout(timer);
+  const ms = Math.max(30000, d.expiresAt - Date.now() - 120000);
+  timer = setTimeout(refresh, ms);
+  selectFromHash();
+}
+
+function render(){
+  const g = $("grid"); g.textContent = "";
+  VIDEOS.forEach(v => {
+    const c = document.createElement("article"); c.className = "card"; c.id = "v-" + v.key;
+    c.innerHTML = `<div class="media"><img alt="" loading="lazy"><button class="play" type="button"><span></span></button></div><div class="info"><h3></h3><p></p></div>`;
+    c.querySelector("img").src = v.thumb;
+    const b = c.querySelector(".play"); b.setAttribute("aria-label", "Play " + v.title);
+    b.addEventListener("click", () => play(v.key));
+    c.querySelector("h3").textContent = v.title;
+    c.querySelector("p").textContent = "Used in: " + v.used;
+    g.appendChild(c);
+  });
+}
+
+function play(key){
+  if(!session) return;
+  const card = $("v-" + key); if(!card) return;
+  const m = card.querySelector(".media");
+  const f = document.createElement("iframe");
+  f.src = `${CF_HOST}/${session.tokens[key]}/iframe?autoplay=true&primaryColor=%231B8E8A`;
+  f.title = VIDEOS.find(v => v.key === key).title;
+  f.allow = "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
+  f.allowFullscreen = true;
+  m.textContent = ""; m.appendChild(f);
+}
+
+function selectFromHash(){
+  const key = location.hash.slice(1);
+  document.querySelectorAll(".card.sel").forEach(c => c.classList.remove("sel"));
+  const c = key && $("v-" + key); if(!c) return;
+  c.classList.add("sel"); c.scrollIntoView({block:"center"});
+}
+
+async function refresh(){
+  if(!session) return;
+  try{ const d = await unlock(session.code); session.tokens = d.tokens; session.expiresAt = d.expiresAt;
+       timer = setTimeout(refresh, Math.max(30000, d.expiresAt - Date.now() - 120000)); }
+  catch(e){ lock("Your access has ended. Enter your code again."); }
+}
+
+function lock(msg){
+  session = null; forget(); clearTimeout(timer);
+  $("grid").textContent = ""; $("lib").hidden = true; $("gate").hidden = false;
+  $("err").textContent = msg || ""; $("code").value = "";
+}
+
+const MSG = {invalid:"That code isn't valid or has expired.", too_many:"Too many attempts. Please wait a few minutes and try again.", origin:"This page isn't set up to unlock from this address.", server:"Something went wrong. Please try again."};
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = $("code").value.trim(); if(!code) return;
+  $("go").disabled = true; $("err").textContent = "";
+  try{ show(await unlock(code), code); }
+  catch(x){ $("err").textContent = MSG[x.kind] || MSG.server; }
+  finally{ $("go").disabled = false; }
+});
+$("out").addEventListener("click", () => lock(""));
+window.addEventListener("hashchange", selectFromHash);
+
+(async () => {
+  let saved = null; try{ saved = JSON.parse(sessionStorage.getItem(SK) || "null"); }catch(e){}
+  if(saved && saved.code){ try{ show(await unlock(saved.code), saved.code); return; }catch(e){ forget(); } }
+  $("code").focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+name = "nelva-video-gate"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ACCOUNT_ID = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+# Origin only (no path). Example for GitHub Pages: https://YOURNAME.github.io
+ALLOWED_ORIGINS = "https://YOURNAME.github.io"
+TOKEN_TTL_SECONDS = "3600"
+
+[[kv_namespaces]]
+binding = "CODES"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
