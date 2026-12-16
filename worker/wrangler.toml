@@ -3,11 +3,11 @@ main = "worker.js"
 compatibility_date = "2025-01-01"
 
 [vars]
-ACCOUNT_ID = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+ACCOUNT_ID = "f0a98c0795665cab5b98f33463a3597c"
 # Origin only (no path). Example for GitHub Pages: https://llambrano.github.io
 ALLOWED_ORIGINS = "https://llambrano.github.io"
 TOKEN_TTL_SECONDS = "3600"
 
 [[kv_namespaces]]
 binding = "CODES"
-id = "PASTE_KV_NAMESPACE_ID_HERE"
+id = "3311cfdf4ca74d769d11f2ad9f2d6688"
