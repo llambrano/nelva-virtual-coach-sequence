@@ -99,7 +99,44 @@ h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6
 .frame.phone .head{padding-top:28px}
 .frame.phone .ring{width:170px;height:170px}
 .frame.phone .ring.rect{width:min(100%,300px);height:auto}
+
+.frame{position:relative}
+.dlgbg{position:absolute;inset:0;z-index:20;background:rgba(18,63,67,.55);display:flex;align-items:flex-start;justify-content:center;padding:70px 16px 16px}
+.dlg{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:28px 26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative}
+.dlg h5{font-family:Poppins,Inter,sans-serif;font-size:22px;line-height:1.25;margin:0 0 6px;color:var(--ink)}
+.dlg p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.dlg label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px;color:var(--ink)}
+.dlg textarea,.gw textarea{width:100%;min-height:92px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
+.dlg textarea:focus,.gw textarea:focus{outline:3px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--mint)}
+.x{position:absolute;top:10px;right:12px;appearance:none;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:6px}
+.gl{font-family:Roboto,Arial,sans-serif;background:#fff;color:#202124}
+.gl .g-top{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #e0e0e0}
+.gl .g-top b{font-size:20px;font-weight:500;color:#5f6368;letter-spacing:.2px}
+.gl .g-search{flex:1;background:#f1f3f4;border-radius:24px;padding:9px 16px;font-size:14px;color:#5f6368;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gl .g-hero{height:150px;background:linear-gradient(135deg,#CFE9F7,#B9E6E2)}
+.gl .g-body{padding:18px 22px 26px;max-width:640px;margin:0 auto}
+.gl h6{font-size:22px;font-weight:400;margin:0 0 2px}
+.gl .g-meta{font-size:14px;color:#70757a;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gl .g-st{color:#FBBC04;letter-spacing:1px}
+.gl .g-tabs{display:flex;gap:22px;border-bottom:1px solid #e0e0e0;margin:14px 0 18px;font-size:14px;color:#5f6368}
+.gl .g-tabs span{padding:8px 0}
+.gl .g-tabs .on{color:#1a73e8;border-bottom:3px solid #1a73e8;font-weight:500}
+.gw{border:1px solid #dadce0;border-radius:10px;padding:18px}
+.gw .me{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.gw .av{width:38px;height:38px;border-radius:50%;background:#7E57C2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500}
+.gw .gs{display:flex;gap:4px;margin-bottom:12px}
+.gw .gs svg{width:34px;height:34px;fill:#FBBC04}
+.gw .gs svg.off{fill:#dadce0}
+.gbtn{appearance:none;border:0;background:#1a73e8;color:#fff;font:500 14px Roboto,Arial,sans-serif;padding:10px 24px;border-radius:20px;cursor:pointer;margin-top:12px}
+.gbtn:hover{background:#1765cc}
+.gnote{margin:16px 0 0;padding:12px 14px;background:var(--mint);border-radius:10px;font:500 13px Inter,sans-serif;color:var(--ink)}
+.flowbar{max-width:1180px;margin:0 auto;padding:0 24px;font-size:13px;color:var(--muted)}
+.flowbar b{color:var(--ink)}
 </style>
+<div class="flowbar" id="flowbar"><b>Try it:</b> pick 1 to 3 stars and press Submit to see the private feedback box. Pick 4 or 5 stars to see the handoff to the Google listing.</div>
 <main class="stage"><div class="frame" id="frame">
   <div class="chrome"><i></i><i></i><i></i><div class="url" id="url"></div></div>
 
@@ -129,6 +166,42 @@ h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6
     <div class="band" aria-hidden="true"></div>
     <div class="foot">Sample page for the review link in the Day 10 email</div>
   </section>
+
+  <section class="pg gl" id="v-google" hidden aria-label="Simplified sample of a Google business listing">
+    <div class="g-top"><b>Google</b><div class="g-search">Practice Name, Office Name</div></div>
+    <div class="g-hero" aria-hidden="true"></div>
+    <div class="g-body">
+      <h6>Practice Name &middot; Office Name</h6>
+      <div class="g-meta"><span>4.9</span><span class="g-st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>(128 reviews) &middot; Oral surgeon</span></div>
+      <div class="g-tabs"><span>Overview</span><span>Services</span><span class="on">Reviews</span><span>About</span></div>
+      <div class="gw" id="gw">
+        <div class="me"><div class="av">A</div><div><b>Adam</b><br><span style="color:#70757a;font-size:12.5px">Posting publicly</span></div></div>
+        <div class="gs" id="gs" aria-label="Your rating"></div>
+        <textarea id="gtext" aria-label="Share details of your own experience" placeholder="Share details of your own experience at this place"></textarea>
+        <button class="gbtn" id="gpost" type="button">Post</button>
+        <div class="gnote" id="gdone" hidden>Review posted. This is a sample of what the patient sees on Google. Nothing was sent.</div>
+      </div>
+      <p style="margin:18px 0 0"><button class="btn ghost" id="gback" type="button">Back to the sample review page</button></p>
+    </div>
+  </section>
+
+  <div class="dlgbg" id="dlgbg" hidden>
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+      <button class="x" id="dlgX" type="button" aria-label="Close">&times;</button>
+      <div id="dlgForm">
+        <h5 id="dlgT">We're sorry we missed the mark.</h5>
+        <p>How can we serve you better? Your answer goes straight to our team, and someone may reach out to make it right.</p>
+        <label for="dlgWhat">What can we improve?</label>
+        <textarea id="dlgWhat" placeholder="Tell us what happened"></textarea>
+        <div class="row"><button class="btn ghost" id="dlgCancel" type="button">Not now</button><button class="btn" id="dlgSend" type="button">Send feedback</button></div>
+      </div>
+      <div id="dlgDone" hidden>
+        <h5>Thank you.</h5>
+        <p>Your feedback was sent to our team privately. We appreciate you telling us.</p>
+        <div class="row"><button class="btn" id="dlgClose" type="button">Close</button></div>
+      </div>
+    </div>
+  </div>
 </div></main>
 
 <script>
@@ -153,14 +226,15 @@ const starsEl=document.getElementById("stars"),hint=document.getElementById("hin
 let rating=0;
 for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.className="star";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.setAttribute("aria-label",i+" star"+(i>1?"s":""));b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" stroke-linejoin="round"/></svg>`;b.addEventListener("click",()=>setRating(i));starsEl.appendChild(b);}
 function setRating(n){rating=n;[...starsEl.children].forEach((b,i)=>{b.classList.toggle("on",i<n);b.setAttribute("aria-checked",i===n-1)});hint.textContent=LABELS[n-1];submit.disabled=false;thanks.hidden=true;submit.hidden=false;}
-submit.addEventListener("click",()=>{submit.hidden=true;thanks.hidden=false;hint.textContent="";});
+
 
 const $=id=>document.getElementById(id), frame=$("frame");
-const BLURB={one:"For a practice with one location. The email button opens this page. The patient sees the provider or the office, picks a star rating and submits.",multi:"For a practice with several locations. The email button opens this page. The patient picks an office and lands on that office's review page."};
+const BLURB={one:"For a practice with one location. The email button opens this page. The patient sees the provider or the office and picks a star rating. 3 stars or fewer opens a private feedback box; 4 or 5 sends them to the practice\u2019s Google listing.",multi:"For a practice with several locations. The email button opens this page. The patient picks an office and lands on that office's review page."};
 const URLS={one:"review.practice.com/office-name",multi:"review.practice.com"};
 function view(v,push){
+  $("v-google").hidden=true;$("dlgbg").hidden=true;
   ["one","multi"].forEach(k=>{const on=k===v;$("v-"+k).hidden=!on;$("t-"+k).setAttribute("aria-selected",on);$("t-"+k).tabIndex=on?0:-1;});
-  $("blurb").textContent=BLURB[v];$("url").textContent=URLS[v];$("photoSeg").hidden=v!=="one";
+  $("blurb").textContent=BLURB[v];$("url").textContent=URLS[v];$("photoSeg").hidden=v!=="one";$("flowbar").hidden=v!=="one";
   if(push){try{history.replaceState(null,"","#"+v)}catch(e){location.hash=v}}
 }
 ["one","multi"].forEach(k=>$("t-"+k).addEventListener("click",()=>view(k,true)));
@@ -168,6 +242,26 @@ document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>
 document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const v=$("t-one").getAttribute("aria-selected")==="true"?"multi":"one";view(v,true);$("t-"+v).focus();}});
 document.querySelectorAll("#devSeg button").forEach(b=>b.addEventListener("click",()=>{frame.classList.toggle("phone",b.dataset.dev==="phone");document.querySelectorAll("#devSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
 document.querySelectorAll("#photoSeg button").forEach(b=>b.addEventListener("click",()=>{const o=b.dataset.photo==="office";$("ringProvider").hidden=o;$("ringOffice").hidden=!o;$("whoName").hidden=o;document.querySelectorAll("#photoSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+
+/* Rating routing: 3 stars or fewer is handled internally, 4 and 5 go to the Google listing. */
+const dlgbg=$("dlgbg");
+function openDlg(){$("dlgForm").hidden=false;$("dlgDone").hidden=true;$("dlgWhat").value="";dlgbg.hidden=false;window.scrollTo({top:0});setTimeout(()=>$("dlgWhat").focus(),0)}
+function closeDlg(){dlgbg.hidden=true;submit.focus()}
+function showGoogle(){
+  const gs=$("gs");gs.innerHTML="";
+  for(let i=1;i<=5;i++)gs.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 24 24" class="${i<=rating?"":"off"}" aria-hidden="true"><path d="${STAR}"/></svg>`);
+  $("gdone").hidden=true;$("gpost").hidden=false;$("gtext").value="";
+  $("v-one").hidden=true;$("v-google").hidden=false;$("url").textContent="google.com/maps/place/practice-name";window.scrollTo({top:0});
+}
+function backFromGoogle(){$("v-google").hidden=true;view("one",false)}
+submit.addEventListener("click",()=>{ if(rating>=4){showGoogle()} else {openDlg()} },true);
+$("dlgSend").addEventListener("click",()=>{$("dlgForm").hidden=true;$("dlgDone").hidden=false;$("dlgClose").focus()});
+$("dlgClose").addEventListener("click",()=>{closeDlg();submit.hidden=true;thanks.hidden=false;hint.textContent=""});
+["dlgX","dlgCancel"].forEach(id=>$(id).addEventListener("click",closeDlg));
+dlgbg.addEventListener("click",e=>{if(e.target===dlgbg)closeDlg()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlgbg.hidden)closeDlg()});
+$("gpost").addEventListener("click",()=>{$("gpost").hidden=true;$("gdone").hidden=false});
+$("gback").addEventListener("click",backFromGoogle);
 window.addEventListener("hashchange",()=>view(location.hash==="#multi"?"multi":"one",false));
 view(location.hash==="#multi"?"multi":"one",false);
 </script>
