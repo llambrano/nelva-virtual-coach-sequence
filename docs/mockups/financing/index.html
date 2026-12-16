@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelva Financing Page Mockup</title>
+<meta name="claude:search" content="Mockup of a third-party patient financing page that the Day 14 Nelva email button opens. Shows a practice header, a financing partner logo placeholder, plan highlights, an optional location picker and a Get Started button. All names and copy are invented samples.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123F43;--teal:#2AB7B3;--teal-d:#1B8E8A;--coral:#F47C6B;--mint:#E8F3F2;--line:#D5E5E3;--muted:#5F7371}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--mint);color:#1F2937;font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+button,select{font:inherit}
+.bar{background:var(--ink);border-top:6px solid var(--teal);color:#fff}
+.bar-in{max-width:1000px;margin:0 auto;padding:22px 24px 24px}
+.kick{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:#8FE3DF}
+.kick::before{content:"";width:22px;height:3px;background:var(--coral);border-radius:2px}
+h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:8px 0 0}
+.tools{max-width:1000px;margin:0 auto;padding:20px 24px 0;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.tools p{margin:0;color:var(--muted);font-size:14px;max-width:560px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{appearance:none;border:0;background:transparent;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.stage{max-width:1000px;margin:0 auto;padding:22px 24px 64px;display:flex;justify-content:center}
+.frame{width:100%;background:#fff;border-radius:14px;box-shadow:0 2px 4px rgba(18,63,67,.08),0 18px 48px rgba(18,63,67,.14);overflow:hidden;transition:max-width .25s}
+.frame.phone{max-width:390px}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#EEF3F3;border-bottom:1px solid var(--line)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#C9D6D5}
+.url{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.canvas{background:#F1F3F4;padding:40px 16px 56px;display:flex;justify-content:center}
+.card{width:100%;max-width:600px;background:#fff;border:1px solid #E1E5E6;font-family:Inter,sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #E1E5E6}
+.menu{width:48px;height:48px;border:1px solid #D7DCDD;border-radius:6px;display:grid;grid-template-columns:repeat(3,5px);gap:5px;place-content:center}
+.menu i{width:5px;height:5px;border-radius:50%;background:#1F2D30}
+.offered{text-align:center;font-size:12px;color:#3C4A4D;line-height:1.4}
+.offered b{display:block;font-size:13px;color:#1F2D30}
+.offered .mark{display:block;margin:0 auto 4px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.help{width:30px;height:30px;border:2.5px solid #1F2D30;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#1F2D30}
+.body{padding:24px 24px 28px}
+.plogo{width:230px;height:50px;border:2px dashed #96B4B0;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#789692;font-size:10.5px;letter-spacing:1.2px;font-weight:600;text-align:center}
+.plogo small{letter-spacing:0;font-weight:500;font-size:9.5px;color:#96B4B0}
+.body h2{font-family:Poppins,Inter,sans-serif;font-size:22px;margin:16px 0 14px;color:var(--ink)}
+.ticks{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.ticks svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--teal-d);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ph{color:#6B8481}
+label{display:block;font-size:15.5px;margin:0 0 10px;color:#1F2937}
+.sel{position:relative}
+.sel select{width:100%;appearance:none;background:#fff;border:1px solid #B9C4C3;border-radius:6px;padding:14px 40px 14px 12px;font-size:15.5px;color:#5C6B6A;cursor:pointer}
+.sel select:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid #4A5A59;border-bottom:2px solid #4A5A59;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.fine{border-top:1px solid #E1E5E6;padding:18px 24px 24px}
+.fine p{margin:0 0 16px;font-size:12px;color:#5C6B6A;line-height:1.5}
+.go{display:block;width:100%;appearance:none;border:0;background:var(--teal-d);color:#fff;font-weight:700;font-size:16px;padding:14px;border-radius:6px;cursor:pointer}
+.go:hover{background:#167674}
+.go:focus-visible,.alt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.alt{display:block;width:100%;appearance:none;background:#fff;border:1px solid #1F2D30;color:#1F2D30;font-weight:600;font-size:16px;padding:13px;border-radius:6px;margin-top:12px;cursor:pointer}
+.note{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--mint);color:var(--ink);font-weight:600;font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="kick">Day 14 email &middot; financing page</div>
+  <h1>Financing partner page mockup</h1>
+</div></header>
+<div class="tools">
+  <p>The Day 14 button opens a page hosted by the practice's financing partner. This sample shows the typical layout. Practices swap in their own partner, plan highlights and locations.</p>
+  <div class="seg" id="devSeg" aria-label="Preview size"><button type="button" data-dev="desktop" aria-pressed="true">Desktop</button><button type="button" data-dev="phone" aria-pressed="false">Phone</button></div>
+</div>
+<main class="stage"><div class="frame" id="frame">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">pay.financingpartner.com/practice-name</div></div>
+  <div class="canvas"><div class="card">
+    <div class="top">
+      <div class="menu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="offered"><span class="mark" aria-hidden="true"></span>Payment plans proudly offered at<b>Practice Name</b></div>
+      <div class="help" aria-hidden="true">?</div>
+    </div>
+    <div class="body">
+      <div class="plogo">FINANCING PARTNER LOGO<small>Provided by the partner</small></div>
+      <h2>Pay over time</h2>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="ph">Plan highlight goes here</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="ph">Second highlight goes here</span></li>
+      </ul>
+      <label for="loc">Which Practice Name location are you going to for treatment?</label>
+      <div class="sel"><select id="loc"><option value="">Select Location (optional)</option><option>North Office</option><option>South Office</option></select></div>
+    </div>
+    <div class="fine">
+      <p>Sample disclaimer. The financing partner adds its own terms, eligibility and lender information here.</p>
+      <button class="go" id="go" type="button">Get Started</button>
+      <button class="alt" type="button">View in another language</button>
+      <div class="note" id="note" hidden>In the real page this continues on the financing partner's site.</div>
+    </div>
+  </div></div>
+</div></main>
+<script>
+const frame=document.getElementById("frame");
+document.querySelectorAll("#devSeg button").forEach(b=>b.addEventListener("click",()=>{frame.classList.toggle("phone",b.dataset.dev==="phone");document.querySelectorAll("#devSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+document.getElementById("go").addEventListener("click",()=>{document.getElementById("note").hidden=false});
+</script>
+</body>
+</html>

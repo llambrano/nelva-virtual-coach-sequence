@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelva Review Page Mockups</title>
+<meta name="claude:search" content="Two mockups of the patient review landing pages that the Day 10 Nelva email links to: one for a practice with a single location (provider or office photo, star rating, submit) and one for a practice with several locations (office cards that lead to each office's review page). Teal and coral, with a desktop and phone preview toggle. All names, photos and copy are invented samples.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123F43;--teal:#2AB7B3;--teal-d:#1B8E8A;--coral:#F47C6B;--mint:#E8F3F2;--line:#D5E5E3;--muted:#5F7371}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--mint);color:#1F2937;font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{background:var(--ink);border-top:6px solid var(--teal);color:#fff}
+.bar-in{max-width:1180px;margin:0 auto;padding:22px 24px 0}
+.kick{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:#8FE3DF}
+.kick::before{content:"";width:22px;height:3px;background:var(--coral);border-radius:2px}
+h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:8px 0 18px}
+.tabs{display:flex;gap:6px}
+.tab{appearance:none;border:0;cursor:pointer;font-weight:600;font-size:15px;color:#BFE3E1;background:transparent;padding:12px 22px;border-radius:12px 12px 0 0}
+.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tab[aria-selected="true"]{background:var(--mint);color:var(--ink)}
+.tab:focus-visible,.seg button:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.tools{max-width:1180px;margin:0 auto;padding:20px 24px 0;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.tools p{margin:0;color:var(--muted);font-size:14px;max-width:560px}
+.ctl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{appearance:none;border:0;background:transparent;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.stage{max-width:1180px;margin:0 auto;padding:22px 24px 64px;display:flex;justify-content:center}
+.frame{width:100%;background:#fff;border-radius:14px;box-shadow:0 2px 4px rgba(18,63,67,.08),0 18px 48px rgba(18,63,67,.14);overflow:hidden;transition:max-width .25s}
+.frame.phone{max-width:390px}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#EEF3F3;border-bottom:1px solid var(--line)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#C9D6D5}
+.url{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[hidden]{display:none!important}
+</style>
+<header class="bar"><div class="bar-in">
+  <div class="kick">Day 10 email &middot; review landing page</div>
+  <h1>Review page mockups</h1>
+  <div class="tabs" role="tablist" aria-label="Page type">
+    <button class="tab" role="tab" id="t-one" aria-controls="v-one" aria-selected="true" type="button">One location</button>
+    <button class="tab" role="tab" id="t-multi" aria-controls="v-multi" aria-selected="false" type="button" tabindex="-1">Several locations</button>
+  </div>
+</div></header>
+
+<div class="tools">
+  <p id="blurb"></p>
+  <div class="ctl">
+    <div class="seg" id="photoSeg" aria-label="Photo shown"><button type="button" data-photo="provider" aria-pressed="true">Provider photo</button><button type="button" data-photo="office" aria-pressed="false">Office photo</button></div>
+    <div class="seg" id="devSeg" aria-label="Preview size"><button type="button" data-dev="desktop" aria-pressed="true">Desktop</button><button type="button" data-dev="phone" aria-pressed="false">Phone</button></div>
+  </div>
+</div>
+
+<style>
+.pg{--p:#2E9A98;background:#fff;color:#1F2937;font-family:Inter,sans-serif}
+.logo{width:200px;height:60px;margin:0 auto 18px;border:2px dashed #96B4B0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#789692;font-size:11px;letter-spacing:2px;font-weight:600;text-align:center}
+.logo small{letter-spacing:0;font-weight:500;font-size:10px;color:#96B4B0;margin-top:2px}
+.head{text-align:center;padding:40px 24px 8px}
+.head h2{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0;color:var(--ink);letter-spacing:-.5px}
+.head h3{font-family:Poppins,Inter,sans-serif;font-weight:600;font-size:clamp(18px,3vw,24px);margin:8px 0 0;color:var(--teal-d)}
+.who{text-align:center;padding:26px 24px 40px}
+.ring{width:210px;height:210px;border-radius:50%;margin:0 auto;padding:7px;background:linear-gradient(135deg,var(--teal),#7FD8D4);box-shadow:0 10px 26px rgba(27,142,138,.25)}
+.ring svg,.ring .sq{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ring.rect{width:min(100%,400px);height:auto;aspect-ratio:3/2;border-radius:18px}
+.ring.rect svg{border-radius:12px}
+.who h4{font-family:Poppins,Inter,sans-serif;font-size:24px;margin:20px 0 0;color:var(--ink)}
+.rate{background:linear-gradient(180deg,#DDF1EF,#BFE5E2);border-top:10px solid var(--teal-d);padding:38px 24px 46px;text-align:center}
+.rate p{margin:0 0 18px;font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:20px;color:var(--ink)}
+.stars{display:inline-flex;gap:8px}
+.star{appearance:none;border:0;background:none;padding:2px;cursor:pointer;line-height:0}
+.star svg{width:clamp(40px,9vw,60px);height:auto;fill:#fff;stroke:#9BCFCC;stroke-width:1.5;transition:transform .12s,fill .12s}
+.star.on svg{fill:#FFB93B;stroke:#E59B16}
+.star:hover svg{transform:scale(1.1)}
+.star:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.hint{min-height:24px;margin:12px 0 0;font-size:14px;color:var(--ink);font-weight:500}
+.btn{display:inline-block;appearance:none;border:0;cursor:pointer;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:14px 34px;border-radius:999px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#0c2d30}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn[disabled]{background:#8FA9A7;cursor:not-allowed}
+.rate .btn{margin-top:26px}
+.thanks{padding:18px 20px;background:#fff;border-radius:14px;max-width:420px;margin:0 auto;font-weight:600;color:var(--ink)}
+.foot{padding:16px 24px;text-align:center;font-size:12.5px;color:var(--muted);background:#fff}
+.offs{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:26px 36px 46px;max-width:960px;margin:0 auto}
+.off{display:flex;flex-direction:column;gap:14px;text-align:center}
+.pic{position:relative;border:4px solid var(--teal-d);border-radius:10px;overflow:hidden;aspect-ratio:3/2}
+.pic svg{display:block;width:100%;height:100%}
+.chip{position:absolute;bottom:14px;right:0;background:rgba(18,63,67,.88);color:#fff;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:7px 14px}
+.off:nth-child(even) .chip{right:auto;left:0}
+.off .btn{display:block;border-radius:10px;padding:14px 12px}
+.band{height:110px;background:linear-gradient(180deg,#DDF1EF,#BFE5E2);border-top:10px solid var(--teal-d)}
+.frame.phone .offs{grid-template-columns:1fr;padding:20px 20px 36px}
+.frame.phone .head{padding-top:28px}
+.frame.phone .ring{width:170px;height:170px}
+.frame.phone .ring.rect{width:min(100%,300px);height:auto}
+</style>
+<main class="stage"><div class="frame" id="frame">
+  <div class="chrome"><i></i><i></i><i></i><div class="url" id="url"></div></div>
+
+  <section class="pg" id="v-one" role="tabpanel" aria-labelledby="t-one">
+    <div class="head"><div class="logo">PRACTICE LOGO<small>Scales to fit 240 &times; 72 px</small></div><h2>Practice Name</h2><h3>Office Name</h3></div>
+    <div class="who">
+      <div class="ring" id="ringProvider"><svg viewBox="0 0 300 300" role="img" aria-label="Sample provider photo"><defs><linearGradient id="bgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9F7"/><stop offset="1" stop-color="#B9E6E2"/></linearGradient></defs><rect width="300" height="300" fill="url(#bgp)"/><circle cx="70" cy="60" r="60" fill="#fff" opacity=".35"/><circle cx="250" cy="120" r="44" fill="#fff" opacity=".25"/><path d="M40 300c6-56 48-86 110-86s104 30 110 86z" fill="#2AB7B3"/><path d="M118 214l32 40 32-40-16-10h-32z" fill="#fff"/><rect x="132" y="168" width="36" height="48" rx="14" fill="#F2C3A5"/><path d="M92 124c-6-62 30-84 62-84 40 0 68 28 60 86-4 40-20 66-62 66s-56-30-60-68z" fill="#5A3A31"/><ellipse cx="150" cy="140" rx="52" ry="62" fill="#F7CDB0"/><path d="M96 122c4-46 38-60 66-52 28 4 40 22 42 46-18-4-40-16-52-34-14 24-34 36-56 40z" fill="#5A3A31"/><ellipse cx="129" cy="142" rx="5" ry="6.5" fill="#3A2A25"/><ellipse cx="171" cy="142" rx="5" ry="6.5" fill="#3A2A25"/><path d="M130 170c10 12 30 12 40 0" fill="none" stroke="#B5524A" stroke-width="5" stroke-linecap="round"/><ellipse cx="116" cy="162" rx="9" ry="5" fill="#F29C8C" opacity=".5"/><ellipse cx="184" cy="162" rx="9" ry="5" fill="#F29C8C" opacity=".5"/></svg></div>
+      <div class="ring rect" id="ringOffice" hidden><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample office photo" data-office="a"></svg></div>
+      <h4 id="whoName">Dr. Provider Name</h4>
+    </div>
+    <div class="rate">
+      <p>How was your experience?</p>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+      <div class="hint" id="hint" aria-live="polite">Tap a star to rate</div>
+      <button class="btn" id="submit" type="button" disabled>Submit</button>
+      <div class="thanks" id="thanks" hidden>Thank you for sharing your experience.</div>
+    </div>
+    <div class="foot">Sample page for the review link in the Day 10 email</div>
+  </section>
+
+  <section class="pg" id="v-multi" role="tabpanel" aria-labelledby="t-multi" hidden>
+    <div class="head"><div class="logo">PRACTICE LOGO<small>Scales to fit 240 &times; 72 px</small></div><h2>Practice Name</h2><h3>Offices</h3></div>
+    <div class="offs">
+      <div class="off"><div class="pic"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo of the North office" data-office="a"></svg><span class="chip">North Office</span></div><a class="btn" href="#one" data-go="one">Review North Office</a></div>
+      <div class="off"><div class="pic"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo of the South office" data-office="b"></svg><span class="chip">South Office</span></div><a class="btn" href="#one" data-go="one">Review South Office</a></div>
+    </div>
+    <div class="band" aria-hidden="true"></div>
+    <div class="foot">Sample page for the review link in the Day 10 email</div>
+  </section>
+</div></main>
+
+<script>
+/* All names, photos and copy on this page are invented samples. */
+const OFFICE = {
+  a:{wall:"#DCE8F5",floor:"#8E9AAE",chair:"#2F4A63",table:"#8B5E3C",win:"#CFEFFF",plant:"#3E9B6E"},
+  b:{wall:"#F1E6D8",floor:"#A98F78",chair:"#1F6F73",table:"#5B4636",win:"#FFF1CC",plant:"#5FAE55"}
+};
+function office(c){
+  const chairs=[70,170,270].map(x=>`<g><rect x="${x}" y="236" width="64" height="48" rx="12" fill="${c.chair}"/><rect x="${x+6}" y="214" width="52" height="34" rx="12" fill="${c.chair}"/><rect x="${x+8}" y="282" width="6" height="22" fill="#33404c"/><rect x="${x+50}" y="282" width="6" height="22" fill="#33404c"/></g>`).join("");
+  const frames=[[60,70,64,50],[150,58,50,64],[420,66,70,52],[510,76,44,44]].map(([x,y,w,h],i)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#fff" stroke="#6b5846" stroke-width="5"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" fill="${["#9ED8D3","#F7C8B8","#BFD3F2","#CDE8B5"][i]}"/>`).join("");
+  return `<rect width="600" height="400" fill="${c.wall}"/><rect y="300" width="600" height="100" fill="${c.floor}"/><rect y="296" width="600" height="8" fill="rgba(0,0,0,.12)"/>`+
+  `<rect x="236" y="40" width="130" height="120" rx="6" fill="#fff"/><rect x="244" y="48" width="114" height="104" fill="${c.win}"/><path d="M301 48v104M244 100h114" stroke="#fff" stroke-width="5"/>`+
+  frames+chairs+`<rect x="380" y="270" width="150" height="14" rx="5" fill="${c.table}"/><rect x="392" y="282" width="8" height="30" fill="${c.table}"/><rect x="510" y="282" width="8" height="30" fill="${c.table}"/><rect x="430" y="248" width="40" height="24" rx="3" fill="#fff"/>`+
+  `<rect x="548" y="228" width="30" height="48" rx="5" fill="#C8845B"/><g fill="${c.plant}"><ellipse cx="562" cy="212" rx="12" ry="26"/><ellipse cx="548" cy="222" rx="10" ry="20" transform="rotate(-25 548 222)"/><ellipse cx="576" cy="222" rx="10" ry="20" transform="rotate(25 576 222)"/></g>`;
+}
+document.querySelectorAll("svg[data-office]").forEach(s=>s.innerHTML=office(OFFICE[s.dataset.office]));
+
+const STAR="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z";
+const LABELS=["Poor","Fair","Good","Very good","Excellent"];
+const starsEl=document.getElementById("stars"),hint=document.getElementById("hint"),submit=document.getElementById("submit"),thanks=document.getElementById("thanks");
+let rating=0;
+for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.className="star";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.setAttribute("aria-label",i+" star"+(i>1?"s":""));b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" stroke-linejoin="round"/></svg>`;b.addEventListener("click",()=>setRating(i));starsEl.appendChild(b);}
+function setRating(n){rating=n;[...starsEl.children].forEach((b,i)=>{b.classList.toggle("on",i<n);b.setAttribute("aria-checked",i===n-1)});hint.textContent=LABELS[n-1];submit.disabled=false;thanks.hidden=true;submit.hidden=false;}
+submit.addEventListener("click",()=>{submit.hidden=true;thanks.hidden=false;hint.textContent="";});
+
+const $=id=>document.getElementById(id), frame=$("frame");
+const BLURB={one:"For a practice with one location. The email button opens this page. The patient sees the provider or the office, picks a star rating and submits.",multi:"For a practice with several locations. The email button opens this page. The patient picks an office and lands on that office's review page."};
+const URLS={one:"review.practice.com/office-name",multi:"review.practice.com"};
+function view(v,push){
+  ["one","multi"].forEach(k=>{const on=k===v;$("v-"+k).hidden=!on;$("t-"+k).setAttribute("aria-selected",on);$("t-"+k).tabIndex=on?0:-1;});
+  $("blurb").textContent=BLURB[v];$("url").textContent=URLS[v];$("photoSeg").hidden=v!=="one";
+  if(push){try{history.replaceState(null,"","#"+v)}catch(e){location.hash=v}}
+}
+["one","multi"].forEach(k=>$("t-"+k).addEventListener("click",()=>view(k,true)));
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();view("one",true);window.scrollTo({top:0})}));
+document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const v=$("t-one").getAttribute("aria-selected")==="true"?"multi":"one";view(v,true);$("t-"+v).focus();}});
+document.querySelectorAll("#devSeg button").forEach(b=>b.addEventListener("click",()=>{frame.classList.toggle("phone",b.dataset.dev==="phone");document.querySelectorAll("#devSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+document.querySelectorAll("#photoSeg button").forEach(b=>b.addEventListener("click",()=>{const o=b.dataset.photo==="office";$("ringProvider").hidden=o;$("ringOffice").hidden=!o;$("whoName").hidden=o;document.querySelectorAll("#photoSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+window.addEventListener("hashchange",()=>view(location.hash==="#multi"?"multi":"one",false));
+view(location.hash==="#multi"?"multi":"one",false);
+</script>
+</body>
+</html>
