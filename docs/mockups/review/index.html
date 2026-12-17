@@ -101,14 +101,6 @@ h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6
 .frame.phone .ring.rect{width:min(100%,300px);height:auto}
 
 .frame{position:relative}
-.dlgbg{position:absolute;inset:0;z-index:20;background:rgba(18,63,67,.55);display:flex;align-items:flex-start;justify-content:center;padding:70px 16px 16px}
-.dlg{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:28px 26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative}
-.dlg h5{font-family:Poppins,Inter,sans-serif;font-size:22px;line-height:1.25;margin:0 0 6px;color:var(--ink)}
-.dlg p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
-.dlg label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px;color:var(--ink)}
-.dlg textarea,.gw textarea{width:100%;min-height:92px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
-.dlg textarea:focus,.gw textarea:focus{outline:3px solid var(--teal);outline-offset:0;border-color:var(--teal)}
-.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.ghost:hover{background:var(--mint)}
 .x{position:absolute;top:10px;right:12px;appearance:none;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:6px}
@@ -135,36 +127,78 @@ h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6
 .gnote{margin:16px 0 0;padding:12px 14px;background:var(--mint);border-radius:10px;font:500 13px Inter,sans-serif;color:var(--ink)}
 .flowbar{max-width:1180px;margin:0 auto;padding:0 24px;font-size:13px;color:var(--muted)}
 .flowbar b{color:var(--ink)}
+
+.which{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:22px;text-align:center;margin:18px 24px 0;color:var(--ink)}
+.nx{padding-top:30px}
+.mini{display:flex;justify-content:center;gap:4px;margin-bottom:12px}
+.mini svg{width:28px;height:28px}
+.nt{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:24px;line-height:1.25;margin:0;color:var(--ink)}
+.rate .nsub{font-family:Inter,sans-serif;font-weight:400;font-size:16px;color:#33484B;margin:8px auto 18px;max-width:460px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;max-width:480px;margin:0 auto 16px;text-align:left;box-shadow:0 2px 10px rgba(18,63,67,.06)}
+.card label{display:block;font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:17px;color:var(--ink)}
+.card .csub{font-size:15px;color:var(--muted);margin:6px 0 12px}
+.card textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;color:var(--ink);resize:vertical;margin-bottom:12px}
+.card textarea:focus{outline:3px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.card .btn{width:100%;margin-top:0;padding:14px 20px}
+.card .btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.card .btn.alt:hover{background:var(--mint)}
+.okc{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.linkbtn{appearance:none;border:0;background:none;color:var(--muted);text-decoration:underline;font-size:14px;min-height:44px;cursor:pointer;font-family:inherit}
+.gnote2{margin:14px 0 0;font:500 13px Inter,sans-serif;color:var(--muted);text-align:center}
 </style>
-<div class="flowbar" id="flowbar"><b>Try it:</b> pick 1 to 3 stars and press Submit to see the private feedback box. Pick 4 or 5 stars to see the handoff to the Google listing.</div>
+<div class="flowbar" id="flowbar"><b>Try it:</b> pick 1 to 3 stars and press Continue to see the private note box with Google still shown below it. Pick 4 or 5 stars to see only the Google button.</div>
 <main class="stage"><div class="frame" id="frame">
   <div class="chrome"><i></i><i></i><i></i><div class="url" id="url"></div></div>
 
   <section class="pg" id="v-one" role="tabpanel" aria-labelledby="t-one">
-    <div class="head"><div class="logo">PRACTICE LOGO<small>Scales to fit 240 &times; 72 px</small></div><h2>Practice Name</h2><h3>Office Name</h3></div>
+    <div class="head"><div class="logo">PRACTICE LOGO<small>Scales to fit 240 &times; 72 px</small></div><h2>Practice Name</h2><h3 id="officeName">Office Name</h3></div>
     <div class="who">
       <div class="ring" id="ringProvider"><svg viewBox="0 0 300 300" role="img" aria-label="Sample provider photo"><defs><linearGradient id="bgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9F7"/><stop offset="1" stop-color="#B9E6E2"/></linearGradient></defs><rect width="300" height="300" fill="url(#bgp)"/><circle cx="70" cy="60" r="60" fill="#fff" opacity=".35"/><circle cx="250" cy="120" r="44" fill="#fff" opacity=".25"/><path d="M40 300c6-56 48-86 110-86s104 30 110 86z" fill="#2AB7B3"/><path d="M118 214l32 40 32-40-16-10h-32z" fill="#fff"/><rect x="132" y="168" width="36" height="48" rx="14" fill="#F2C3A5"/><path d="M92 124c-6-62 30-84 62-84 40 0 68 28 60 86-4 40-20 66-62 66s-56-30-60-68z" fill="#5A3A31"/><ellipse cx="150" cy="140" rx="52" ry="62" fill="#F7CDB0"/><path d="M96 122c4-46 38-60 66-52 28 4 40 22 42 46-18-4-40-16-52-34-14 24-34 36-56 40z" fill="#5A3A31"/><ellipse cx="129" cy="142" rx="5" ry="6.5" fill="#3A2A25"/><ellipse cx="171" cy="142" rx="5" ry="6.5" fill="#3A2A25"/><path d="M130 170c10 12 30 12 40 0" fill="none" stroke="#B5524A" stroke-width="5" stroke-linecap="round"/><ellipse cx="116" cy="162" rx="9" ry="5" fill="#F29C8C" opacity=".5"/><ellipse cx="184" cy="162" rx="9" ry="5" fill="#F29C8C" opacity=".5"/></svg></div>
       <div class="ring rect" id="ringOffice" hidden><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample office photo" data-office="a"></svg></div>
       <h4 id="whoName">Dr. Provider Name</h4>
     </div>
-    <div class="rate">
-      <p>How was your experience?</p>
-      <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+    <div class="rate" id="stepRate">
+      <p>Hi Adam, how was your experience?</p>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Your rating"></div>
       <div class="hint" id="hint" aria-live="polite">Tap a star to rate</div>
-      <button class="btn" id="submit" type="button" disabled>Submit</button>
-      <div class="thanks" id="thanks" hidden>Thank you for sharing your experience.</div>
+      <button class="btn" id="submit" type="button" disabled>Continue</button>
     </div>
-    <div class="foot">Sample page for the review link in the Day 10 email</div>
+
+    <div class="rate nx" id="stepNext" hidden>
+      <div class="mini" id="mini" role="img"></div>
+      <h5 class="nt" id="nTitle"></h5>
+      <p class="nsub" id="nText"></p>
+      <div class="card" id="noteCard" hidden>
+        <label for="note">Tell our team what happened</label>
+        <div class="csub">This goes only to the practice, and someone from our team will get back to you.</div>
+        <textarea id="note" placeholder="Type your message"></textarea>
+        <button class="btn" id="sendNote" type="button">Send to our team</button>
+      </div>
+      <div class="card">
+        <label id="gTitle"></label>
+        <div class="csub" id="gText"></div>
+        <button class="btn" id="toGoogle" type="button">Post a review on Google <span aria-hidden="true">&#8599;</span></button>
+      </div>
+      <button class="linkbtn" id="change" type="button">Change my rating</button>
+    </div>
+
+    <div class="rate nx" id="stepSent" hidden>
+      <div class="okc" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#127672" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h5 class="nt">Thank you, Adam.</h5>
+      <p class="nsub">We appreciate your candid feedback. Someone from our team will get back to you as soon as possible.</p>
+    </div>
+    <div class="foot">Questions about your recovery? Call Nelva, our AI practice liaison.</div>
   </section>
 
   <section class="pg" id="v-multi" role="tabpanel" aria-labelledby="t-multi" hidden>
-    <div class="head"><div class="logo">PRACTICE LOGO<small>Scales to fit 240 &times; 72 px</small></div><h2>Practice Name</h2><h3>Offices</h3></div>
+    <div class="head"><div class="logo">PRACTICE LOGO<small>Scales to fit 240 &times; 72 px</small></div><h2>Practice Name</h2><h3>Leave a review</h3></div>
+    <h4 class="which">Which office did you visit?</h4>
     <div class="offs">
-      <div class="off"><div class="pic"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo of the North office" data-office="a"></svg><span class="chip">North Office</span></div><a class="btn" href="#one" data-go="one">Review North Office</a></div>
-      <div class="off"><div class="pic"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo of the South office" data-office="b"></svg><span class="chip">South Office</span></div><a class="btn" href="#one" data-go="one">Review South Office</a></div>
+      <div class="off"><div class="pic"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo of the North office" data-office="a"></svg><span class="chip">North Office</span></div><a class="btn" href="#one" data-go="one" data-office="North Office">Review North Office</a></div>
+      <div class="off"><div class="pic"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo of the South office" data-office="b"></svg><span class="chip">South Office</span></div><a class="btn" href="#one" data-go="one" data-office="South Office">Review South Office</a></div>
     </div>
     <div class="band" aria-hidden="true"></div>
-    <div class="foot">Sample page for the review link in the Day 10 email</div>
+    <div class="foot">Questions about your recovery? Call Nelva, our AI practice liaison.</div>
   </section>
 
   <section class="pg gl" id="v-google" hidden aria-label="Simplified sample of a Google business listing">
@@ -176,32 +210,16 @@ h1{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6
       <div class="g-tabs"><span>Overview</span><span>Services</span><span class="on">Reviews</span><span>About</span></div>
       <div class="gw" id="gw">
         <div class="me"><div class="av">A</div><div><b>Adam</b><br><span style="color:#70757a;font-size:12.5px">Posting publicly</span></div></div>
-        <div class="gs" id="gs" aria-label="Your rating"></div>
+        <div class="gs" id="gs" aria-label="Stars start empty on Google"></div>
         <textarea id="gtext" aria-label="Share details of your own experience" placeholder="Share details of your own experience at this place"></textarea>
         <button class="gbtn" id="gpost" type="button">Post</button>
         <div class="gnote" id="gdone" hidden>Review posted. This is a sample of what the patient sees on Google. Nothing was sent.</div>
       </div>
-      <p style="margin:18px 0 0"><button class="btn ghost" id="gback" type="button">Back to the sample review page</button></p>
+      <p class="gnote2">Google opens with empty stars: its link can\u2019t carry the rating over.</p>
+      <p style="margin:18px 0 0"><button class="btn ghost" id="gback" type="button">Back to the review page</button></p>
     </div>
   </section>
 
-  <div class="dlgbg" id="dlgbg" hidden>
-    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-      <button class="x" id="dlgX" type="button" aria-label="Close">&times;</button>
-      <div id="dlgForm">
-        <h5 id="dlgT">Hi Adam, we're sorry we missed the mark.</h5>
-        <p>How can we serve you better? Your answer goes straight to our team, and someone may reach out to make it right.</p>
-        <label for="dlgWhat">What can we improve?</label>
-        <textarea id="dlgWhat" placeholder="Tell us what happened"></textarea>
-        <div class="row"><button class="btn ghost" id="dlgCancel" type="button">Not now</button><button class="btn" id="dlgSend" type="button">Send feedback</button></div>
-      </div>
-      <div id="dlgDone" hidden>
-        <h5>Thank you.</h5>
-        <p>Your feedback was sent to our team privately. We appreciate you telling us.</p>
-        <div class="row"><button class="btn" id="dlgClose" type="button">Close</button></div>
-      </div>
-    </div>
-  </div>
 </div></main>
 
 <script>
@@ -222,44 +240,57 @@ document.querySelectorAll("svg[data-office]").forEach(s=>s.innerHTML=office(OFFI
 
 const STAR="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z";
 const LABELS=["Poor","Fair","Good","Very good","Excellent"];
-const starsEl=document.getElementById("stars"),hint=document.getElementById("hint"),submit=document.getElementById("submit"),thanks=document.getElementById("thanks");
+const starsEl=document.getElementById("stars"),hint=document.getElementById("hint"),submit=document.getElementById("submit");
 let rating=0;
 for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.className="star";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.setAttribute("aria-label",i+" star"+(i>1?"s":""));b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" stroke-linejoin="round"/></svg>`;b.addEventListener("click",()=>setRating(i));starsEl.appendChild(b);}
-function setRating(n){rating=n;[...starsEl.children].forEach((b,i)=>{b.classList.toggle("on",i<n);b.setAttribute("aria-checked",i===n-1)});hint.textContent=LABELS[n-1];submit.disabled=false;thanks.hidden=true;submit.hidden=false;}
+function setRating(n){rating=n;[...starsEl.children].forEach((b,i)=>{b.classList.toggle("on",i<n);b.setAttribute("aria-checked",i===n-1)});hint.textContent=LABELS[n-1];submit.disabled=false;}
 
 
 const $=id=>document.getElementById(id), frame=$("frame");
-const BLURB={one:"For a practice with one location. The email button opens this page. The patient sees the provider or the office and picks a star rating. 3 stars or fewer opens a private feedback box; 4 or 5 sends them to the practice\u2019s Google listing.",multi:"For a practice with several locations. The email button opens this page. The patient picks an office and lands on that office's review page."};
+const BLURB={one:"For a practice with one location. The email button opens this page. The patient sees the provider or the office and picks a star rating. 3 stars or fewer shows a private note to the team first, with Google still offered below it; 4 or 5 shows only the Google button.",multi:"For a practice with several locations. The email button opens this page. The patient first picks the office they visited, then rates it on that office's review page."};
 const URLS={one:"review.practice.com/office-name",multi:"review.practice.com"};
 function view(v,push){
-  $("v-google").hidden=true;$("dlgbg").hidden=true;
+  $("v-google").hidden=true;
+  if(v==="one")step("rate");
   ["one","multi"].forEach(k=>{const on=k===v;$("v-"+k).hidden=!on;$("t-"+k).setAttribute("aria-selected",on);$("t-"+k).tabIndex=on?0:-1;});
   $("blurb").textContent=BLURB[v];$("url").textContent=URLS[v];$("photoSeg").hidden=v!=="one";$("flowbar").hidden=v!=="one";
   if(push){try{history.replaceState(null,"","#"+v)}catch(e){location.hash=v}}
 }
 ["one","multi"].forEach(k=>$("t-"+k).addEventListener("click",()=>view(k,true)));
-document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();view("one",true);window.scrollTo({top:0})}));
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();view("one",true);$("officeName").textContent=a.dataset.office||"Office Name";window.scrollTo({top:0})}));
 document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const v=$("t-one").getAttribute("aria-selected")==="true"?"multi":"one";view(v,true);$("t-"+v).focus();}});
 document.querySelectorAll("#devSeg button").forEach(b=>b.addEventListener("click",()=>{frame.classList.toggle("phone",b.dataset.dev==="phone");document.querySelectorAll("#devSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
 document.querySelectorAll("#photoSeg button").forEach(b=>b.addEventListener("click",()=>{const o=b.dataset.photo==="office";$("ringProvider").hidden=o;$("ringOffice").hidden=!o;$("whoName").hidden=o;document.querySelectorAll("#photoSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
 
-/* Rating routing: 3 stars or fewer is handled internally, 4 and 5 go to the Google listing. */
-const dlgbg=$("dlgbg");
-function openDlg(){$("dlgForm").hidden=false;$("dlgDone").hidden=true;$("dlgWhat").value="";dlgbg.hidden=false;window.scrollTo({top:0});setTimeout(()=>$("dlgWhat").focus(),0)}
-function closeDlg(){dlgbg.hidden=true;submit.focus()}
+/* Flow: rate > Continue > (1-3 stars: private note + Google below, 4-5 stars: Google only) > Send to our team > Thank you. Google is always offered. */
+const STARFILL=(n)=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="${i<=n?"#FFB93B":"#fff"}" stroke="${i<=n?"#E59B16":"#9BCFCC"}" stroke-width="1.4" stroke-linejoin="round"/></svg>`).join("");
+function step(name){
+  $("stepRate").hidden=name!=="rate";$("stepNext").hidden=name!=="next";$("stepSent").hidden=name!=="sent";
+  document.querySelector("#v-one .who").hidden=name!=="rate";
+  window.scrollTo({top:0});
+}
+function showNext(){
+  const low=rating<=3;
+  $("mini").innerHTML=STARFILL(rating);$("mini").setAttribute("aria-label","You rated "+rating+" out of 5");
+  $("nTitle").textContent=low?"Thank you for being honest, Adam.":"Thank you, Adam!";
+  $("nText").textContent=low?"We are sorry your visit fell short. Please tell us what happened so we can make it right.":"We are so glad your visit went well. Your rating has been shared with our team.";
+  $("noteCard").hidden=!low;$("note").value="";
+  $("gTitle").textContent=low?"Or share your review on Google":"Share your review on Google";
+  $("gText").textContent=low?"If you would like to, you can post a public review too.":"Your words help other patients choose their care. It takes about a minute.";
+  $("toGoogle").className="btn"+(low?" alt":"");
+  step("next");
+}
 function showGoogle(){
   const gs=$("gs");gs.innerHTML="";
-  for(let i=1;i<=5;i++)gs.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 24 24" class="${i<=rating?"":"off"}" aria-hidden="true"><path d="${STAR}"/></svg>`);
+  for(let i=1;i<=5;i++)gs.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 24 24" class="off" aria-hidden="true"><path d="${STAR}"/></svg>`);
   $("gdone").hidden=true;$("gpost").hidden=false;$("gtext").value="";
   $("v-one").hidden=true;$("v-google").hidden=false;$("url").textContent="google.com/maps/place/practice-name";window.scrollTo({top:0});
 }
-function backFromGoogle(){$("v-google").hidden=true;view("one",false)}
-submit.addEventListener("click",()=>{ if(rating>=4){showGoogle()} else {openDlg()} },true);
-$("dlgSend").addEventListener("click",()=>{$("dlgForm").hidden=true;$("dlgDone").hidden=false;$("dlgClose").focus()});
-$("dlgClose").addEventListener("click",()=>{closeDlg();submit.hidden=true;thanks.hidden=false;hint.textContent=""});
-["dlgX","dlgCancel"].forEach(id=>$(id).addEventListener("click",closeDlg));
-dlgbg.addEventListener("click",e=>{if(e.target===dlgbg)closeDlg()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlgbg.hidden)closeDlg()});
+function backFromGoogle(){$("v-google").hidden=true;$("v-one").hidden=false;$("url").textContent=URLS.one;window.scrollTo({top:0})}
+submit.addEventListener("click",()=>{if(rating)showNext()});
+$("sendNote").addEventListener("click",()=>step("sent"));
+$("toGoogle").addEventListener("click",showGoogle);
+$("change").addEventListener("click",()=>step("rate"));
 $("gpost").addEventListener("click",()=>{$("gpost").hidden=true;$("gdone").hidden=false});
 $("gback").addEventListener("click",backFromGoogle);
 window.addEventListener("hashchange",()=>view(location.hash==="#multi"?"multi":"one",false));
